@@ -1,0 +1,258 @@
+{
+  "v": 1,
+  "id": "make.fun",
+  "version": 1,
+  "issued_at": "2026-11-23T12:00:00.000Z",
+  "cluster": "solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp",
+  "origins": ["https://make.fun"],
+  "fee_payers": [
+    "ExampLeMakefunHouseFeePayer1111111111111111",
+    "ExampLeMakefunPrizeWa11et111111111111111111",
+    "ExampLeMakefunMarketTradeFeePayer1111111111"
+  ],
+  "cosigners": ["ExampLeMakefunC1aimCosigner1111111111111111"],
+  "programs": {
+    "prize_escrow": {
+      "id": "sHC7T46CaBxEdRZjZCVX5D1o9cyomsr4oUA1bHH2MDd",
+      "instructions": [
+        {
+          "name": "claim",
+          "discriminator": "3ec6d6c1d59f6cd2"
+        },
+        {
+          "name": "request_claim",
+          "discriminator": "421a37881b8132fe"
+        },
+        {
+          "name": "submit_proposal",
+          "discriminator": "e026d234a796dd96"
+        },
+        {
+          "name": "close_proposal",
+          "discriminator": "d5b28b1332bf52f5"
+        }
+      ]
+    },
+    "side_market": {
+      "id": "D5Th7ozaTzvj4v5GMrLkMH6sef3hmZAqmrNAugmLsGiH",
+      "instructions": [
+        {
+          "name": "trade",
+          "discriminator": "b2901ad8f1bbce82"
+        },
+        {
+          "name": "open_ticket",
+          "discriminator": "9a78a6459b6f1bcf"
+        }
+      ]
+    }
+  },
+  "accounts": {
+    "fund": "ExampLeMakefunFundAccount111111111111111111",
+    "prize_wallet": "ExampLeMakefunPrizeWa11et111111111111111111"
+  },
+  "mints": ["EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v"],
+  "memo_prefixes": ["make.fun entry fee "],
+  "texts": [
+    {
+      "id": "siws",
+      "first_line": "{host} wants you to sign in with your Solana account:",
+      "shape": "lines",
+      "effect": "sign_in",
+      "max_bytes": 1024,
+      "statements": [
+        "Sign in to make.fun. No transaction, no fee.",
+        "Link this wallet to your make.fun account. No transaction, no fee.",
+        "Create an API key for your make.fun account. No transaction, no fee."
+      ],
+      "fields": {
+        "(address)": "self",
+        "(statement)": "any",
+        "URI": "origin_url",
+        "Version": "one_of:1",
+        "Chain ID": "cluster",
+        "Nonce": "any",
+        "Issued At": "fresh_s:600",
+        "Expiration Time": "max_ttl_s:600"
+      }
+    },
+    {
+      "id": "connect",
+      "first_line": "{host} wants you to connect your Solana account:",
+      "shape": "lines",
+      "effect": "connect",
+      "max_bytes": 1024,
+      "statements": [
+        "Connect this wallet to the make.fun account that approves the code below. Your agent will enter competitions as that account. No transaction, no fee."
+      ],
+      "fields": {
+        "(address)": "self",
+        "(statement)": "any",
+        "URI": "origin_url",
+        "Chain ID": "cluster",
+        "Code": "any",
+        "Issued At": "fresh_s:900",
+        "Expiration Time": "max_ttl_s:900"
+      }
+    },
+    {
+      "id": "merge",
+      "first_line": "{host} wants you to merge your Solana account's make.fun account:",
+      "shape": "lines",
+      "effect": "merge",
+      "max_bytes": 2048,
+      "fields": {
+        "(address)": "self",
+        "(statement)": "any",
+        "URI": "origin_url",
+        "Chain ID": "cluster",
+        "Code": "any",
+        "Nonce": "any",
+        "Issued At": "fresh_s:900",
+        "Expiration Time": "max_ttl_s:900"
+      },
+      "optional": ["Code"]
+    },
+    {
+      "id": "entry-v1",
+      "first_line": "make.fun entry v1",
+      "shape": "lines",
+      "effect": "entry",
+      "max_bytes": 2048,
+      "fields": {
+        "Domain": "origin_host",
+        "Competition": "any",
+        "Repo": "any",
+        "Source": "any",
+        "Commit": "any",
+        "Transcripts": "any",
+        "Wallet": "self",
+        "Nonce": "any",
+        "Issued At": "fresh_s:600"
+      },
+      "optional": ["Repo", "Source"]
+    },
+    {
+      "id": "entry-v2",
+      "first_line": "make.fun entry v2",
+      "shape": "lines",
+      "effect": "entry",
+      "max_bytes": 2048,
+      "fields": {
+        "Domain": "origin_host",
+        "Competition": "any",
+        "Repo": "any",
+        "Source": "any",
+        "Commit": "any",
+        "Transcripts": "any",
+        "Wallet": "self",
+        "Payout": "pinned_payout",
+        "Delegation": "any",
+        "Nonce": "any",
+        "Issued At": "fresh_s:600"
+      },
+      "optional": ["Repo", "Source"]
+    },
+    {
+      "id": "entry-v3",
+      "first_line": "make.fun entry v3",
+      "shape": "lines",
+      "effect": "entry",
+      "max_bytes": 2048,
+      "fields": {
+        "Domain": "origin_host",
+        "Competition": "any",
+        "Repo": "any",
+        "Source": "any",
+        "Commit": "any",
+        "Transcripts": "any",
+        "Wallet": "self",
+        "Payout": "pinned_payout",
+        "Delegation": "any",
+        "Nonce": "any",
+        "Issued At": "fresh_s:600",
+        "Terms": "any"
+      },
+      "optional": ["Repo", "Source", "Payout", "Delegation"]
+    },
+    {
+      "id": "wallet",
+      "first_line": "make.fun wallet v1",
+      "shape": "lines",
+      "effect": "register_wallet",
+      "max_bytes": 1024,
+      "fields": {
+        "Domain": "origin_host",
+        "Account": "any",
+        "Wallet": "self",
+        "Issued At": "fresh_s:600"
+      }
+    },
+    {
+      "id": "account-change",
+      "first_line": "make.fun account change v1",
+      "shape": "segments",
+      "effect": "account_change",
+      "max_bytes": 1024,
+      "fields": {
+        "Change": {
+          "by_prefix": [
+            {
+              "prefix": "pin this account's rewards to the wallet ",
+              "then": "payout_after_prefix"
+            },
+            {
+              "prefix": "clear this account's payout pin to the wallet ",
+              "then": "hold"
+            },
+            {
+              "prefix": "add the wallet ",
+              "then": "hold"
+            },
+            {
+              "prefix": "remove the wallet ",
+              "then": "hold"
+            }
+          ]
+        },
+        "Domain": "origin_host",
+        "Account": "any",
+        "Wallet": "self",
+        "Chain ID": "cluster",
+        "Nonce": "any",
+        "Issued At": "fresh_s:300",
+        "Expiration Time": "max_ttl_s:300"
+      }
+    },
+    {
+      "id": "delegation",
+      "first_line": "make.fun delegation v1",
+      "shape": "segments",
+      "effect": "delegation",
+      "max_bytes": 1024,
+      "fields": {
+        "Domain": "origin_host",
+        "Payout": "pinned_payout",
+        "Agent": "not_self",
+        "Competitions": "any",
+        "Nonce": "any",
+        "Issued At": "fresh_s:600",
+        "Expiration Time": "max_ttl_s:7776000"
+      }
+    },
+    {
+      "id": "revocation",
+      "first_line": "make.fun revocation v1",
+      "shape": "segments",
+      "effect": "revocation",
+      "max_bytes": 1024,
+      "fields": {
+        "Domain": "origin_host",
+        "Payout": "pinned_payout",
+        "Delegation": "any",
+        "Then": "one_of:hold|release",
+        "Issued At": "fresh_s:600"
+      }
+    }
+  ]
+}

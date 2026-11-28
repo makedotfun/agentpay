@@ -1,0 +1,28 @@
+{
+  "source": "l1fee-estimate-53746400.txt",
+  "method": "GasPriceOracle.getL1Fee on the raw signed tx (l1FeeUpperBound as recorded beside it), read on the anvil fork of Base at FORK_BLOCK for the two third-party-relayer txs of the zero-ETH payer fork proof (2026-11-06)",
+  "caveat": "Read off the fork's GasPriceOracle, which is size-blind on anvil 1.7.1 (a plain fork charges no L1 fee, -n optimism a flat one): price with l1FeeUpperBound when a bound is needed. Never read L1 cost off a live fork.",
+  "chainId": 8453,
+  "forkBlock": "53746400",
+  "gasPriceOracle": "0x420000000000000000000000000000000000000F",
+  "l2BaseFeeWei": "5000332",
+  "l2BaseFeeSource": "base-basefee-53746400.txt (real Base base fee at FORK_BLOCK)",
+  "txs": [
+    {
+      "run": "calibur-thirdparty-relayer",
+      "kind": "Calibur execute (7702), third-party sender",
+      "hash": "0x2c3f74d28ed44a22f9d954434e5a9afb9a3da0c79067d592deecb982902518f6",
+      "rawBytes": 2137,
+      "l1FeeWei": "2770489333",
+      "l1FeeUpperBoundWei": "9471770369"
+    },
+    {
+      "run": "simple7702-thirdparty-relayer",
+      "kind": "Simple7702Account + EntryPoint v0.8 handleOps, third-party sender",
+      "hash": "0xec1fe91660a067c6f8fa6f910f3e5d1debafc8c173bee2150e783dde5ae49804",
+      "rawBytes": 2297,
+      "l1FeeWei": "3048803406",
+      "l1FeeUpperBoundWei": "10171904209"
+    }
+  ]
+}

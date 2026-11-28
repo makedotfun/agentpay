@@ -1,0 +1,48 @@
+{
+  "name": "@agentpay/mcp",
+  "version": "0.1.0",
+  "private": true,
+  "license": "Apache-2.0",
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "files": [
+    "dist"
+  ],
+  "bin": {
+    "agentpay-mcp": "dist/bin.js"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsdown",
+    "typecheck": "tsc --noEmit -p ."
+  },
+  "tsdown": {
+    "entry": [
+      "src/{index,bin}.ts"
+    ],
+    "format": "esm",
+    "platform": "node",
+    "fixedExtension": false,
+    "dts": true
+  },
+  "dependencies": {
+    "@agentpay/core": "workspace:*",
+    "@agentpay/sdk": "workspace:*",
+    "@agentpay/solana": "workspace:*",
+    "@agentpay/telemetry": "workspace:*",
+    "@agentpay/wallet": "workspace:*",
+    "@modelcontextprotocol/sdk": "1.32.2",
+    "viem": "2.57.16",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@x402/mcp": "2.32.0"
+  }
+}

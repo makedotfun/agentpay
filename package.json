@@ -1,0 +1,29 @@
+{
+  "name": "agentpay",
+  "version": "0.0.0",
+  "private": true,
+  "license": "Apache-2.0",
+  "type": "module",
+  "packageManager": "pnpm@12.18.0",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "build": "pnpm -r build",
+    "test": "vitest run",
+    "lint": "biome check .",
+    "typecheck": "pnpm -r typecheck",
+    "e2e": "scripts/e2e-lock.sh e2e node packages/e2e/src/run.ts",
+    "e2e:ci": "scripts/e2e-lock.sh e2e node packages/e2e/src/run.ts --require-ci",
+    "e2e:warm": "scripts/e2e-lock.sh e2e node packages/e2e/src/run.ts --only fork-ready,metric",
+    "e2e:live": "scripts/e2e-lock.sh e2e node packages/e2e/src/run.ts --only live-smoke"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.6.5",
+    "@types/node": "24.19.2",
+    "tsdown": "0.23.5",
+    "typescript": "7.0.2",
+    "vite": "8.3.6",
+    "vitest": "5.1.0"
+  }
+}

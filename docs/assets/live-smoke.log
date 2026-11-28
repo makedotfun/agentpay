@@ -1,0 +1,31 @@
+✔ keys: A, B and C (and AUTH, TREASURY without an api URL) come from AGENTPAY_SMOKE_KEYS, distinct, none a public dev key (112.860875ms)
+✔ chain: the RPC answers Base mainnet (8453), not a fork, at a head under two minutes old (513.809708ms)
+✔ pins: every contract the run touches has its pinned code hash, and every proxy its pinned implementation, at the head (1748.01ms)
+✔ L1: the run is priced from the GasPriceOracle (rule 8): a nonzero L1 fee plus L2 gas per tx, what B, C and AUTH need (293.468375ms)
+✔ actors: the api, payee B and relayer C answer health on Base mainnet at our head, every RPC call through the loopback proxy (2532.845708ms)
+✔ funding: A holds 0.20 USDC (less than 0.25, so step 3 must swap) and 0.0001 WETH with no code; B, C and AUTH hold the ETH their txs cost (694.865375ms)
+✔ offers: the api's echo asks 1,000 into a channel to TREASURY; B's invoice asks X, its swap X plus gas; both of A's channels are empty (1276.599875ms)
+[live-smoke] step 1: AUTH deposits A's 100,000 into the api's channel: https://basescan.org/tx/0xc79c14c7652e4290ea85bae1c123da4c5dd339194623840c9395769120bee68a
+✔ step 1: the fetch escrows 100,000 in a channel with the api with voucher 1; AUTH broadcasts the deposit (3795.800709ms)
+✔ step 2: two more calls answer 200 on vouchers alone (1570.537292ms)
+[live-smoke] phase 2 open: C deposits A's 100,000 into the withdrawDelay-900 channel: https://basescan.org/tx/0xcd196d89ef6905e79b086c1cddb1fc6d761c4a6df99a0ee04000db3d485a743e
+✔ phase 2 opens: A signs a withdrawDelay-900 channel's ERC-3009 deposit of 100,000, relayer C broadcasts it, and A has no free USDC left (2212.178ms)
+[live-smoke] step 3: B relays A's WETH → USDC swap batch: https://basescan.org/tx/0xc29723b73574ac8389fe9b31cb82df5f7be7943831d9d4cb9b7c0f7b13408f0a
+✔ step 3: with too little free USDC the fetch pays B X plus its relay gas through agentpay-swap from WETH, delegating A to Calibur; B relays it (4039.910417ms)
+[live-smoke] phase 2 initiate: C initiates A's withdrawal: https://basescan.org/tx/0x27941dd7e5bdb7c49c9aa83aea82b10c5ec09917433a196b8556266eb5beda5b
+✔ phase 2 initiates: A signs initiateWithdraw of the channel's 100,000 as a Calibur batch with executor C; C broadcasts it (2243.589292ms)
+[live-smoke] step 4: AUTH claims 3000 and refunds A 97000: https://basescan.org/tx/0x41000eb3ec8786f8e510d1a7989500f6c4e7af85e9debae46e151c4e286e563c
+[live-smoke] step 4: AUTH settles TREASURY's claim: https://basescan.org/tx/0x9968188d20a7b8cf66e8456975678b02683b3bb722f2c297f3b4f785b5ebf78f
+✔ step 4: closeChannel: the api claims 3,000 and refunds A the rest; its watchdog settles TREASURY's claim (4520.406542ms)
+[live-smoke] phase 2 finalize: C finalizes A's withdrawal: https://basescan.org/tx/0x5b18531bbf9337e7371bba1d9bdc92b80c95ea7d06990c7f1e9bb7746c4f9ad4
+✔ phase 2 finalizes: once the 900 s pass on chain, C broadcasts finalizeWithdraw; A gets 100,000 less the gas leg, C the gas leg (906035.769583ms)
+✔ txs.json: every tx of the run with its basescan URL, mined, its L1 fee paid; only payee B, relayer C and the api broadcast (1.4935ms)
+ℹ tests 15
+ℹ suites 0
+ℹ pass 15
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 933974.351708
+exit=0

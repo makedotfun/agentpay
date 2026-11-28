@@ -1,0 +1,49 @@
+{
+  "name": "@agentpay/solana",
+  "version": "0.0.0",
+  "private": true,
+  "license": "Apache-2.0",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "files": [
+    "dist"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./*": {
+      "types": "./dist/*.d.ts",
+      "import": "./dist/*.js"
+    }
+  },
+  "scripts": {
+    "build": "tsdown",
+    "typecheck": "tsc --noEmit -p ."
+  },
+  "tsdown": {
+    "entry": [
+      "src/*.ts",
+      "!src/*.test.ts"
+    ],
+    "format": "esm",
+    "platform": "node",
+    "fixedExtension": false,
+    "dts": true
+  },
+  "dependencies": {
+    "@solana-program/address-lookup-table": "0.16.0",
+    "@solana-program/compute-budget": "0.20.0",
+    "@solana-program/memo": "0.16.0",
+    "@solana-program/system": "0.16.0",
+    "@solana-program/token": "0.18.0",
+    "@solana/kit": "8.5.0",
+    "@solana/sysvars": "8.5.0",
+    "@x402/core": "2.32.0",
+    "@x402/svm": "2.32.0",
+    "zod": "4.6.7"
+  }
+}

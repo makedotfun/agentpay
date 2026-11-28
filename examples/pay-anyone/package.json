@@ -1,0 +1,23 @@
+{
+  "name": "agentpay-example-pay-anyone",
+  "version": "0.0.0",
+  "private": true,
+  "license": "Apache-2.0",
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "start": "node main.ts",
+    "typecheck": "tsc --noEmit -p ."
+  },
+  "dependencies": {
+    "@agentpay/core": "file:../tarballs/agentpay-core-0.0.0.tgz",
+    "@agentpay/sdk": "file:../tarballs/agentpay-sdk-0.0.0.tgz",
+    "viem": "2.57.16"
+  },
+  "devDependencies": {
+    "@types/node": "24.19.2",
+    "typescript": "7.0.2"
+  }
+}

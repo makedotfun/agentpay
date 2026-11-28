@@ -1,0 +1,26 @@
+{
+  "name": "agentpay-example-paid-api",
+  "version": "0.0.0",
+  "private": true,
+  "license": "Apache-2.0",
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "start": "node main.ts",
+    "typecheck": "tsc --noEmit -p ."
+  },
+  "dependencies": {
+    "@agentpay/core": "file:../tarballs/agentpay-core-0.0.0.tgz",
+    "@agentpay/sdk": "file:../tarballs/agentpay-sdk-0.0.0.tgz",
+    "@agentpay/serve": "file:../tarballs/agentpay-serve-0.0.0.tgz",
+    "@agentpay/solana": "file:../tarballs/agentpay-solana-0.0.0.tgz",
+    "express": "5.3.0"
+  },
+  "devDependencies": {
+    "@types/express": "5.0.6",
+    "@types/node": "24.19.2",
+    "typescript": "7.0.2"
+  }
+}

@@ -1,0 +1,14 @@
+# Append to ~/.codex/config.toml (or a trusted project's .codex/config.toml).
+# command: the agentpay-mcp bin, e.g. <this dir>/node_modules/.bin/agentpay-mcp after npm install.
+[mcp_servers.agentpay]
+command = "/absolute/path/to/examples/mcp-config/node_modules/.bin/agentpay-mcp"
+args = []
+# Forwarded from Codex's own environment, so the RPC URL (it carries an API key) stays out of here.
+env_vars = ["AGENTPAY_BASE_RPC_URL"]
+
+[mcp_servers.agentpay.env]
+# A 0600 file holding the payer's hex key. Group- or world-readable files are refused.
+AGENTPAY_KEY_FILE = "/absolute/path/to/home/.agentpay/payer.key"
+# Decimal USDC. Both are required: nothing is paid without a budget.
+AGENTPAY_BUDGET_PER_CALL = "0.25"
+AGENTPAY_BUDGET_PER_DAY = "5"

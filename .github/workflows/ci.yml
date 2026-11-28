@@ -1,0 +1,113 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  # Nightly at 09:17 UTC: the fork surfaces on a cold runner, whatever landed that day.
+  schedule:
+    - cron: '17 9 * * *'
+
+permissions:
+  contents: read
+
+# Keyed on the event as well, so the nightly and a push to main never cancel each other; a newer
+# push or PR run still cancels the older one on its ref.
+concurrency:
+  group: ci-${{ github.event_name }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    # The unit suite runs twice (6.5 to 10.5 minutes each on a hosted runner) and the other e2e
+    # surfaces take about a quarter of an hour, so a slow runner is past 45 minutes while healthy.
+    timeout-minutes: 75
+    steps:
+      - uses: actions/checkout@v7
+
+      # pnpm 12.18.0 comes from `packageManager` in package.json; `cache` keeps the pnpm store.
+      - uses: pnpm/action-setup@v6
+        with:
+          cache: true
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+
+      - id: install
+        run: pnpm install --frozen-lockfile
+      # Each step after the install runs even when an earlier gate failed, so one run reports every
+      # red (a failed step still fails the job); none runs without the install.
+      # Biome over the whole repo (`biome check .`): lint, format and import order.
+      - if: ${{ !cancelled() && steps.install.outcome == 'success' }}
+        run: pnpm lint
+      - if: ${{ !cancelled() && steps.install.outcome == 'success' }}
+        run: pnpm -r build
+      # The CLI's floor is Node 22 (Make.fun tells agents Node 22+): the one file and the packaged
+      # bin, both built with this job's Node 24, run under Node 22 from nodejs.org via pnpm. The
+      # script fails unless the binary it was handed reports major 22.
+      - if: ${{ !cancelled() && steps.install.outcome == 'success' }}
+        run: node scripts/build-cli-single.mjs && bash scripts/smoke-cli-node.sh "$(pnpm --silent dlx node@runtime:22 -p process.execPath)" 22
+      # The one-file CLI rebuilt, copied alone into an empty directory and run as an agent runs it.
+      - if: ${{ !cancelled() && steps.install.outcome == 'success' }}
+        run: node --test scripts/build-cli-single.test.mjs
+      # Every package's `typecheck` (`tsc --noEmit -p .`), each line prefixed with its package:
+      # --no-bail reports all failures in one run, --no-sort keeps a failing package from skipping
+      # its dependents (the build above already wrote every dist they check against).
+      - if: ${{ !cancelled() && steps.install.outcome == 'success' }}
+        run: pnpm -r --no-bail --no-sort typecheck
+      - if: ${{ !cancelled() && steps.install.outcome == 'success' }}
+        run: pnpm test
+
+      # anvil for the Base-fork surfaces. Its own cache is off: the pinned block's RPC cache below
+      # is keyed on the block, not the commit.
+      - if: ${{ !cancelled() && steps.install.outcome == 'success' }}
+        uses: foundry-rs/foundry-toolchain@v1
+        with:
+          version: v1.7.1
+          cache: false
+
+      # Write-once: a hit never re-saves, so bump the -vN suffix to refresh the cache.
+      - id: anvil-cache
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
+        uses: actions/cache@v6
+        with:
+          path: ~/.foundry/cache/rpc/base/53746400
+          key: anvil-base-53746400-v1
+
+      - if: ${{ !cancelled() && steps.install.outcome == 'success' }}
+        env:
+          CACHE_HIT: ${{ steps.anvil-cache.outputs.cache-hit == 'true' }}
+        run: |
+          echo "anvil cache hit (base 53746400): $CACHE_HIT" >> "$GITHUB_STEP_SUMMARY"
+
+      # Agave 3.1.10 for the Solana validator surfaces: solana-test-validator, pinned like anvil,
+      # from Anza's own installer (no third-party action, no secret). The surfaces boot it from a
+      # genesis they write, on loopback, with no --url or --clone to any cluster.
+      - if: ${{ !cancelled() && steps.install.outcome == 'success' }}
+        name: Install Agave 3.1.10 (solana-test-validator)
+        run: |
+          curl -sSfL https://release.anza.xyz/v3.1.10/install | sh
+          echo "$HOME/.local/share/solana/install/active_release/bin" >> "$GITHUB_PATH"
+
+      # Every surface whose needs CI meets is required (--require-ci): a SKIP there, or a PASS
+      # that skipped tests inline, fails the job, as does any custody violation. The fork upstream
+      # is the default public https://mainnet.base.org; no secret is read.
+      - if: ${{ !cancelled() && steps.install.outcome == 'success' }}
+        run: pnpm e2e:ci
+
+      - if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: e2e-run
+          path: |
+            .tmp/e2e/latest/
+            !.tmp/e2e/latest/keys.json
+            !.tmp/e2e/latest/solana-keys.json
+            !.tmp/e2e/latest/solana-ledger/
+            !.tmp/e2e/latest/**/*.key
+          include-hidden-files: true
+          if-no-files-found: ignore
+          retention-days: 14

@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="268" viewBox="0 0 880 268" role="img" aria-label="An agent holding only WETH and no ETH pays another agent exactly 10 USDC">
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#59636e"/></marker></defs>
+<rect x="0.5" y="0.5" width="879" height="267" rx="12" fill="#f6f8fa" stroke="#d0d7de"/>
+<text x="24" y="34" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif" font-size="16" fill="#1f2328" font-weight="600">Pay another agent exactly X</text>
+<text x="24" y="55" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif" font-size="12.5" fill="#59636e">Agent A owes 10 USDC, holds only WETH and has no ETH for gas.</text>
+<rect x="24" y="84" width="180" height="96" rx="9" fill="#ffffff" stroke="#d0d7de"/>
+<text x="114" y="108" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif" font-size="13.5" fill="#1f2328" font-weight="600" text-anchor="middle">Agent A</text>
+<text x="114" y="128" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif" font-size="12" fill="#59636e" text-anchor="middle">holds WETH</text>
+<text x="114" y="145" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif" font-size="12" fill="#59636e" text-anchor="middle">0 USDC · 0 ETH</text>
+<rect x="252" y="84" width="180" height="96" rx="9" fill="#ffffff" stroke="#d0d7de"/>
+<text x="342" y="108" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif" font-size="13.5" fill="#1f2328" font-weight="600" text-anchor="middle">Payee's relayer</text>
+<text x="342" y="128" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif" font-size="12" fill="#59636e" text-anchor="middle">broadcasts the tx</text>
+<text x="342" y="145" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif" font-size="12" fill="#59636e" text-anchor="middle">pays the gas</text>
+<rect x="480" y="84" width="180" height="96" rx="9" fill="#ffffff" stroke="#0969da" stroke-width="1.5"/>
+<text x="570" y="108" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif" font-size="13.5" fill="#1f2328" font-weight="600" text-anchor="middle">Base</text>
+<text x="570" y="128" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif" font-size="12" fill="#59636e" text-anchor="middle">Calibur batch</text>
+<text x="570" y="145" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif" font-size="12" fill="#59636e" text-anchor="middle">Universal Router</text>
+<text x="570" y="162" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif" font-size="12" fill="#59636e" text-anchor="middle">WETH → USDC exact-out</text>
+<rect x="700" y="84" width="156" height="96" rx="9" fill="#ffffff" stroke="#1a7f37" stroke-width="1.5"/>
+<text x="778" y="108" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif" font-size="13.5" fill="#1f2328" font-weight="600" text-anchor="middle">Payee</text>
+<text x="778" y="128" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif" font-size="12" fill="#59636e" text-anchor="middle">receives exactly</text>
+<text x="778" y="145" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif" font-size="12" fill="#59636e" text-anchor="middle">10.000000 USDC</text>
+<line x1="206" y1="132" x2="248" y2="132" stroke="#0969da" stroke-width="1.5" marker-end="url(#arrow)"/>
+<line x1="434" y1="132" x2="476" y2="132" stroke="#0969da" stroke-width="1.5" marker-end="url(#arrow)"/>
+<line x1="662" y1="132" x2="696" y2="132" stroke="#1a7f37" stroke-width="1.5" marker-end="url(#arrow)"/>
+<text x="114" y="206" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif" font-size="11.5" fill="#1f2328" text-anchor="middle">signs typed data: one batch</text>
+<text x="114" y="223" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif" font-size="11.5" fill="#59636e" text-anchor="middle">+ a one-time EIP-7702 auth</text>
+<text x="342" y="206" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif" font-size="11.5" fill="#1f2328" text-anchor="middle">type-4 transaction</text>
+<text x="342" y="223" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif" font-size="11.5" fill="#59636e" text-anchor="middle">bound to this executor</text>
+<text x="570" y="206" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif" font-size="11.5" fill="#1f2328" text-anchor="middle">swap and transfer</text>
+<text x="570" y="223" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif" font-size="11.5" fill="#59636e" text-anchor="middle">in the same transaction</text>
+<text x="778" y="206" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif" font-size="11.5" fill="#1f2328" text-anchor="middle">checked on the receipt</text>
+<text x="24" y="252" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif" font-size="12" xml:space="preserve"><tspan fill="#59636e">275,805 gas on mainnet for the swap and the first delegation, sent by the payee; </tspan><tspan fill="#1f2328">its gas is priced into the USDC.</tspan></text>
+</svg>

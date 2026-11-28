@@ -1,0 +1,23 @@
+# Scratch space for agents and local runs
+.tmp/
+tmp/
+
+# Dependencies
+node_modules/
+
+# Build output (tsdown writes each package's dist/)
+dist/
+dist-single/
+
+# Local secrets: never commit keys, API tokens or keyring exports
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# OS / editor noise
+.DS_Store
+*.swp
+.idea/
+.vscode/

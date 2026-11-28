@@ -1,0 +1,45 @@
+{
+  "name": "@agentpay/api",
+  "version": "0.0.0",
+  "private": true,
+  "license": "Apache-2.0",
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "files": [
+    "dist"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsdown",
+    "typecheck": "tsc --noEmit -p ."
+  },
+  "tsdown": {
+    "entry": [
+      "src/{index,main}.ts"
+    ],
+    "format": "esm",
+    "platform": "node",
+    "fixedExtension": false,
+    "dts": true
+  },
+  "dependencies": {
+    "@agentpay/core": "workspace:*",
+    "@agentpay/serve": "workspace:*",
+    "@agentpay/telemetry": "workspace:*",
+    "better-sqlite3": "13.0.3",
+    "express": "5.3.0",
+    "viem": "2.57.16",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@types/better-sqlite3": "9.6.0",
+    "@types/express": "5.0.6"
+  }
+}

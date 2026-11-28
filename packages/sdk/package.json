@@ -1,0 +1,55 @@
+{
+  "name": "@agentpay/sdk",
+  "version": "0.0.0",
+  "private": true,
+  "license": "Apache-2.0",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "files": [
+    "dist"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./compile": {
+      "types": "./dist/compile.d.ts",
+      "import": "./dist/compile.js"
+    }
+  },
+  "scripts": {
+    "build": "tsdown",
+    "typecheck": "tsc --noEmit -p ."
+  },
+  "tsdown": {
+    "entry": [
+      "src/{index,compile}.ts"
+    ],
+    "format": "esm",
+    "platform": "node",
+    "fixedExtension": false,
+    "dts": true
+  },
+  "dependencies": {
+    "@agentpay/core": "workspace:*",
+    "@x402/core": "2.32.0",
+    "@x402/evm": "2.32.0",
+    "@x402/extensions": "2.32.0",
+    "viem": "2.57.16",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@uniswap/universal-router-sdk": "5.16.2"
+  },
+  "peerDependencies": {
+    "@coinbase/cdp-sdk": "^1.60.0"
+  },
+  "peerDependenciesMeta": {
+    "@coinbase/cdp-sdk": {
+      "optional": true
+    }
+  }
+}

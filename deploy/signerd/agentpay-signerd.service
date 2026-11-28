@@ -1,0 +1,35 @@
+# agentpay-signerd.service: the signer daemon of agentpay's separate-principal tier.
+# Written by `agentpay signer install`; see deploy/signerd/README.md.
+[Unit]
+Description=agentpay signer daemon (separate-principal tier)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=agentpay-signer
+Group=agentpay-clients
+Environment=AGENTPAY_HOME=/var/lib/agentpay-signer
+Environment=AGENTPAY_UNLOCK=file
+ExecStart=/usr/bin/node /opt/agentpay/packages/cli/dist/bin.js signerd --socket /run/agentpay/signer.sock
+RuntimeDirectory=agentpay
+RuntimeDirectoryMode=0750
+UMask=0077
+Restart=on-failure
+RestartSec=2
+NoNewPrivileges=yes
+ProtectHome=yes
+ProtectSystem=strict
+ReadWritePaths=/var/lib/agentpay-signer
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+RestrictSUIDSGID=yes
+LockPersonality=yes
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6 AF_NETLINK
+CapabilityBoundingSet=
+
+[Install]
+WantedBy=multi-user.target

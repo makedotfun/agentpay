@@ -1,0 +1,18 @@
+{
+  "name": "agentpay-example-solana-signer",
+  "version": "0.0.0",
+  "private": true,
+  "license": "Apache-2.0",
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "dependencies": {
+    "@agentpay/cli": "file:../tarballs/agentpay-cli-0.1.0.tgz",
+    "@agentpay/core": "file:../tarballs/agentpay-core-0.0.0.tgz",
+    "@agentpay/sdk": "file:../tarballs/agentpay-sdk-0.0.0.tgz",
+    "@agentpay/solana": "file:../tarballs/agentpay-solana-0.0.0.tgz",
+    "@agentpay/telemetry": "file:../tarballs/agentpay-telemetry-0.0.0.tgz",
+    "@agentpay/wallet": "file:../tarballs/agentpay-wallet-0.0.0.tgz"
+  }
+}

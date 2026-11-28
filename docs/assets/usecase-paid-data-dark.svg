@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="300" viewBox="0 0 880 300" role="img" aria-label="Research agent pays a data API per call from a prepaid channel">
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#8b949e"/></marker></defs>
+<rect x="0.5" y="0.5" width="879" height="299" rx="12" fill="#161b22" stroke="#30363d"/>
+<text x="24" y="34" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif" font-size="16" fill="#e6edf3" font-weight="600">Pay per call from a prepaid channel</text>
+<text x="24" y="55" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif" font-size="12.5" fill="#8b949e">A research agent buys many small answers without a transaction per call.</text>
+<rect x="24" y="78" width="210" height="76" rx="9" fill="#1c2128" stroke="#30363d"/>
+<text x="129" y="102" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif" font-size="13.5" fill="#e6edf3" font-weight="600" text-anchor="middle">Research agent</text>
+<text x="129" y="122" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, Liberation Mono, monospace" font-size="11.5" fill="#8b949e" text-anchor="middle">createAgentpayFetch</text>
+<rect x="646" y="78" width="210" height="76" rx="9" fill="#1c2128" stroke="#30363d"/>
+<text x="751" y="102" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif" font-size="13.5" fill="#e6edf3" font-weight="600" text-anchor="middle">Paid data API</text>
+<text x="751" y="122" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, Liberation Mono, monospace" font-size="11.5" fill="#8b949e" text-anchor="middle">serve() · $0.001 a call</text>
+<rect x="335" y="186" width="210" height="76" rx="9" fill="#1c2128" stroke="#58a6ff" stroke-width="1.5"/>
+<text x="440" y="210" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif" font-size="13.5" fill="#e6edf3" font-weight="600" text-anchor="middle">Channel escrow</text>
+<text x="440" y="230" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, Liberation Mono, monospace" font-size="11.5" fill="#8b949e" text-anchor="middle">x402BatchSettlement</text>
+<line x1="238" y1="106" x2="640" y2="106" stroke="#3fb950" stroke-width="1.5" marker-end="url(#arrow)"/>
+<text x="439" y="98" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif" font-size="11.5" fill="#e6edf3" text-anchor="middle">voucher #1, #2 … #n with each request · signed off chain, no tx</text>
+<line x1="642" y1="130" x2="238" y2="130" stroke="#8b949e" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#arrow)"/>
+<text x="439" y="146" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif" font-size="11.5" fill="#8b949e" text-anchor="middle">200 + data, once the voucher checks out</text>
+<path d="M129 158 V224 H331" fill="none" stroke="#58a6ff" stroke-width="1.5" marker-end="url(#arrow)"/>
+<text x="234" y="216" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif" font-size="11.5" fill="#e6edf3" font-weight="600" text-anchor="middle">deposit once</text>
+<text x="234" y="241" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif" font-size="11.5" fill="#8b949e" text-anchor="middle">ERC-3009, payee broadcasts</text>
+<path d="M549 224 H751 V162" fill="none" stroke="#58a6ff" stroke-width="1.5" marker-end="url(#arrow)"/>
+<text x="647" y="216" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif" font-size="11.5" fill="#e6edf3" font-weight="600" text-anchor="middle">close: claim what was used</text>
+<text x="647" y="241" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif" font-size="11.5" fill="#8b949e" text-anchor="middle">the rest goes back to the agent</text>
+<text x="24" y="286" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif" font-size="12" xml:space="preserve"><tspan fill="#8b949e">One deposit (140,376 gas on mainnet), then </tspan><tspan fill="#e6edf3">every call is a signature</tspan><tspan fill="#8b949e">. The agent needs no ETH: the payee sends both txs.</tspan></text>
+</svg>

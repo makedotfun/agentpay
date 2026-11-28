@@ -1,0 +1,15 @@
+{
+  "mcpServers": {
+    "agentpay": {
+      "type": "stdio",
+      "command": "${AGENTPAY_MCP_BIN:-agentpay-mcp}",
+      "args": [],
+      "env": {
+        "AGENTPAY_BASE_RPC_URL": "${AGENTPAY_BASE_RPC_URL}",
+        "AGENTPAY_KEY_FILE": "${HOME}/.agentpay/payer.key",
+        "AGENTPAY_BUDGET_PER_CALL": "0.25",
+        "AGENTPAY_BUDGET_PER_DAY": "5"
+      }
+    }
+  }
+}
