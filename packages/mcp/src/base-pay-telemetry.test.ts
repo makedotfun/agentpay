@@ -45,7 +45,7 @@ import {
   parseAbi,
 } from 'viem';
 import { generatePrivateKey, privateKeyToAccount } from 'viem/accounts';
-import { afterEach, beforeEach, describe, expect, it } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import {
   type AgentpayMcpOptions,
   createAgentpayMcpServer,
@@ -1048,6 +1048,16 @@ describe("agentpay_pay's code-to-rule table", () => {
 // ---------------------------------------------------------------------------------------------
 
 describe('a recorder that throws', () => {
+  // A signed payment's validTo comes from the wall clock, so the runs compared below would differ
+  // whenever a second boundary fell between them. Only Date is frozen: timers stay real.
+  beforeEach(() => {
+    vi.useFakeTimers({ toFake: ['Date'], now: Date.now() });
+  });
+
+  afterEach(() => {
+    vi.useRealTimers();
+  });
+
   /** agentpay_fetch's answer with its random payment ids taken out. */
   const withoutIds = (result: ToolResult): ToolResult => ({
     ...result,

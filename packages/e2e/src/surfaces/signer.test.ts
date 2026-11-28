@@ -7,9 +7,10 @@
 //
 // Rows: the bin's frame (bare, --help, --version, a long stderr note read whole); `wallet new` and
 // `address`; an import of each key form and a retired source; `rails add` by origin and by file,
-// and a local make.fun file refused (exit 5); Make.fun's rails from a local server the owner lists
-// as make.fun's stand-in (only a loopback site may stand in for a built-in publisher), pinned by
-// the first signature; every Make.fun text with its exit; the proxy cases and the Make.fun matrix
+// and a local make.fun file not signed by the key agentpay ships for it refused (exit 2 `usage`);
+// Make.fun's rails from a local server the owner lists as make.fun's stand-in (only a loopback
+// site may stand in for a built-in publisher), pinned by the first signature; every Make.fun text
+// with its exit; the proxy cases and the Make.fun matrix
 // with exits 0, 4, 5, 6, 7 and 8; every signed wire verified with kit, its other slots untouched;
 // a legacy `<name>.key` sealed in place by the bin and paid from by the MCP server started
 // afterwards; the same sign calls through the MCP server over stdio answering the same rail,
@@ -130,6 +131,7 @@ import type { ChainReader, GatePolicy } from '@agentpay/solana/gate';
 import { encodingsOf, type KeyEncoding, parseSolanaKey } from '@agentpay/solana/keys';
 import {
   encodeRailsPayload,
+  MAKE_FUN_RAILS_KEY,
   RAILS_WELL_KNOWN_PATH,
   type RailsPayload,
   sealRails,
@@ -1177,17 +1179,23 @@ test('wallet import: each key form sealed, a retired source gone, an EVM key; ad
   record.rows.imports = { imported, retired: gone, evm: evmLine };
 });
 
-test("Make.fun's rails: a local file is the owner's to pin (exit 5); the owner lists a loopback site as make.fun's stand-in", async () => {
+test("Make.fun's rails: a local make.fun file another key signed is refused (exit 2); the owner lists a loopback site as make.fun's stand-in", async () => {
   assert.ok(makefunHome && site, 'wallet import failed');
   const home = makefunHome;
   const base = await makefunKeys();
   // The fixtures read only the wallet's address: the vault holds its key.
   const keys: MakefunKeys = { ...base, wallet: { address: makefunWallet } as KeyPairSigner };
   mkeys = keys;
+  // agentpay ships make.fun's rails key, so a file claiming make.fun speaks only by that key: one
+  // the fixture's own key signed is refused outright, never held for the owner to lift.
   const rails = await testRails(keys);
   const path = join(root, 'makefun-rails.json');
   writeFileSync(path, rails.file, { mode: 0o600 });
-  const refused = answered(await agentpay(home, ['rails', 'add', path]), 5, 'rails_needs_owner');
+  const refused = answered(await agentpay(home, ['rails', 'add', path]), 2, 'usage');
+  const why = String(refused.why);
+  assert.match(why, /which is no key agentpay ships for make\.fun/);
+  assert.ok(why.includes(keys.railsSigner.address), `the refusal names no signer: ${why}`);
+  assert.ok(why.includes(MAKE_FUN_RAILS_KEY), `the refusal names no shipped key: ${why}`);
   // A local Make.fun server: Make.fun's texts and programs under its own id and origin, which
   // the owner lists as standing in for make.fun. Nothing is pinned until the first signature for
   // it asks: the texts' row pins it on first use. The owner writes limits here (the wallet has no
