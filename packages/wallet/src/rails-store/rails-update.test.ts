@@ -132,17 +132,41 @@ function listLocal(home: string, accept?: (string | undefined)[]): void {
   writeFileSync(policyPath(home), JSON.stringify(policy), { mode: 0o600 });
 }
 
-/** A site that never answers: each fetch waits until the wallet gives up on it. */
-function deadSite(): Site {
+/** One request to a dead site: when it arrived, and when and why the wallet gave up on it. */
+interface Wait {
+  arrived: number;
+  gaveUp?: { at: number; reason: string };
+}
+
+/**
+ * A site that never answers: each fetch waits until the wallet gives up on it, and `waits` holds
+ * how long each one was kept waiting, so a test times the wallet's fetch budget itself and not
+ * the unlock and signing around it.
+ */
+function deadSite(): Site & { waits: Wait[] } {
   const asked: string[] = [];
+  const waits: Wait[] = [];
   return {
     asked,
+    waits,
     serve: () => {},
     fetch: (url, init) => {
       asked.push(String(url));
+      const wait: Wait = { arrived: Date.now() };
+      waits.push(wait);
       return new Promise((_resolve, reject) => {
         const signal = init?.signal;
-        signal?.addEventListener('abort', () => reject(signal.reason));
+        signal?.addEventListener('abort', () => {
+          const reason: unknown = signal.reason;
+          wait.gaveUp = {
+            at: Date.now(),
+            reason:
+              typeof reason === 'object' && reason !== null && 'name' in reason
+                ? String(reason.name)
+                : String(reason),
+          };
+          reject(reason);
+        });
       });
     },
   };
@@ -761,17 +785,21 @@ describe('refetch of a stale pin, before judging', () => {
     lastFetched(path, 7);
     const bytes = textBytes(textsOf(w.address).entryV1);
 
-    const started = Date.now();
     ok(await w.service.signMessage({ bytes, chain: 'solana', origin: STAND_IN_ORIGIN }));
-    const took = Date.now() - started;
-    expect(took).toBeGreaterThanOrEqual(RAILS_STALE_TIMEOUT_MS - 100);
-    expect(took).toBeLessThan(RAILS_STALE_TIMEOUT_MS + 1_500);
     expect(web.asked).toEqual([STAND_IN_WELL_KNOWN]);
+    // Timed at the site, from the request's arrival to the wallet giving up on it: the call as a
+    // whole also unlocks the vault and signs, which a loaded runner stretches by seconds. The span
+    // is the stale budget, not the first-use one, and the wallet's own timeout ended it.
+    const [wait] = web.waits;
+    expect(wait?.gaveUp?.reason).toBe('TimeoutError');
+    const waited = (wait?.gaveUp?.at ?? Number.POSITIVE_INFINITY) - (wait?.arrived ?? 0);
+    expect(waited).toBeGreaterThanOrEqual(RAILS_STALE_TIMEOUT_MS - 100);
+    expect(waited).toBeLessThan(RAILS_STALE_TIMEOUT_MS + 500);
 
-    const again = Date.now();
+    // Once a process: the second call does not ask the dead site again, so it waits on nothing.
     ok(await w.service.signMessage({ bytes, chain: 'solana', origin: STAND_IN_ORIGIN }));
-    expect(Date.now() - again).toBeLessThan(1_000);
     expect(web.asked).toEqual([STAND_IN_WELL_KNOWN]);
+    expect(web.waits).toHaveLength(1);
     expect(ok(await w.service.railsList()).rails[0]?.version).toBe(1);
   }, 60_000);
 });
